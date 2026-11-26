@@ -1,0 +1,109 @@
+{% extends 'closet/base.html' %}
+
+{% block title %}CLOSET. — Edit Outfit{% endblock %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <div class="form-header">
+
+        <span class="eyebrow">
+            EDIT YOUR LOOK
+        </span>
+
+        <h1>
+            {{ outfit.name }}
+        </h1>
+
+        <p>
+            Update the pieces in this outfit.
+        </p>
+
+    </div>
+
+
+    <form
+        method="POST"
+        class="form-card"
+    >
+
+        {% csrf_token %}
+
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Outfit name
+                </label>
+
+                {{ form.name }}
+
+                {% if form.name.errors %}
+                    <div class="field-error">
+                        {{ form.name.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Occasion
+                </label>
+
+                {{ form.occasion }}
+
+                {% if form.occasion.errors %}
+                    <div class="field-error">
+                        {{ form.occasion.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <div class="form-group full-width">
+
+                <label>
+                    Wardrobe pieces
+                </label>
+
+                <div class="outfit-checkboxes">
+
+                    {{ form.items }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a
+                href="{% url 'outfits' %}"
+                class="secondary-button"
+            >
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="primary-button"
+            >
+                Save outfit
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

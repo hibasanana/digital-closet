@@ -1,0 +1,448 @@
+{% extends 'closet/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">YOUR WARDROBE</span>
+        <h1>Create an Outfit</h1>
+        <p>Build a look from the pieces in your closet.</p>
+    </div>
+
+    <a href="{% url 'outfits' %}" class="secondary-btn">
+        ← Back to Outfits
+    </a>
+</div>
+
+
+<div class="form-page">
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="outfit-form">
+
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="form-errors">
+                Please correct the errors below.
+            </div>
+        {% endif %}
+
+
+        <!-- OUTFIT NAME -->
+
+        <div class="form-section">
+
+            <div class="section-heading">
+                <span>01</span>
+                <div>
+                    <h2>Outfit Details</h2>
+                    <p>Give your look a name and choose its occasion.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="{{ form.name.id_for_label }}">
+                        Outfit Name
+                    </label>
+
+                    {{ form.name }}
+
+                    {% if form.name.errors %}
+                        <div class="field-error">
+                            {{ form.name.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+
+                <div class="field">
+                    <label for="{{ form.occasion.id_for_label }}">
+                        Occasion
+                    </label>
+
+                    {{ form.occasion }}
+
+                    {% if form.occasion.errors %}
+                        <div class="field-error">
+                            {{ form.occasion.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CLOTHING ITEMS -->
+
+        <div class="form-section">
+
+            <div class="section-heading">
+                <span>02</span>
+                <div>
+                    <h2>Choose Your Pieces</h2>
+                    <p>Select the clothing items that make up this outfit.</p>
+                </div>
+            </div>
+
+            <div class="item-selection">
+
+                {{ form.items }}
+
+                {% if form.items.errors %}
+                    <div class="field-error">
+                        {{ form.items.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- MANNEQUIN PHOTO -->
+
+        <div class="form-section">
+
+            <div class="section-heading">
+                <span>03</span>
+                <div>
+                    <h2>Mannequin Look</h2>
+                    <p>
+                        Upload a photo of the complete outfit displayed
+                        on a mannequin.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="mannequin-upload">
+
+                <div class="upload-icon">
+                    ✦
+                </div>
+
+                <h3>Upload Outfit Photo</h3>
+
+                <p>
+                    Use a full-body mannequin image like your reference.
+                </p>
+
+                <label for="{{ form.mannequin_image.id_for_label }}"
+                       class="upload-button">
+
+                    Choose Photo
+
+                </label>
+
+                {{ form.mannequin_image }}
+
+                {% if form.mannequin_image.errors %}
+                    <div class="field-error">
+                        {{ form.mannequin_image.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="form-actions">
+
+            <a href="{% url 'outfits' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-btn">
+                Save Outfit
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<style>
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 45px;
+    gap: 30px;
+}
+
+.eyebrow {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #8b3d4b;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 400;
+    color: #1d1b1b;
+}
+
+.page-header p {
+    margin-top: 10px;
+    color: #777;
+    font-size: 15px;
+}
+
+.secondary-btn {
+    text-decoration: none;
+    color: #282323;
+    border: 1px solid #d8d0c8;
+    padding: 13px 22px;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.secondary-btn:hover {
+    border-color: #8b3d4b;
+    color: #8b3d4b;
+}
+
+
+.form-page {
+    max-width: 950px;
+    margin: auto;
+}
+
+.outfit-form {
+    background: #fffdf9;
+    border: 1px solid #e4ddd5;
+}
+
+
+.form-section {
+    padding: 38px 42px;
+    border-bottom: 1px solid #e7e0d8;
+}
+
+
+.section-heading {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.section-heading > span {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #8b3d4b;
+    padding-top: 3px;
+}
+
+.section-heading h2 {
+    margin: 0 0 6px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+
+.field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 12px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: #4d4744;
+}
+
+
+.form-control {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d8d0c8;
+    background: #fff;
+    padding: 14px 15px;
+    font-size: 14px;
+    color: #292525;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: #8b3d4b;
+}
+
+
+.item-selection {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.item-selection label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 16px;
+    border: 1px solid #e2dbd4;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s ease;
+}
+
+.item-selection label:hover {
+    border-color: #8b3d4b;
+}
+
+.item-selection input {
+    accent-color: #8b3d4b;
+}
+
+
+.mannequin-upload {
+    border: 1px dashed #cfc5bc;
+    background: #f8f3ed;
+    padding: 45px 30px;
+    text-align: center;
+}
+
+.upload-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #eee4dc;
+    color: #8b3d4b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 20px;
+}
+
+.mannequin-upload h3 {
+    margin: 0 0 8px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.mannequin-upload p {
+    margin: 0 0 22px;
+    color: #888;
+    font-size: 13px;
+}
+
+
+.mannequin-upload input[type="file"] {
+    display: none;
+}
+
+.upload-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #2b2727;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: .5px;
+}
+
+.upload-button:hover {
+    background: #8b3d4b;
+}
+
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 42px;
+    background: #faf7f2;
+}
+
+.cancel-btn {
+    text-decoration: none;
+    color: #555;
+    padding: 13px 22px;
+    font-size: 13px;
+}
+
+.primary-btn {
+    border: none;
+    background: #8b3d4b;
+    color: white;
+    padding: 14px 28px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #6f303c;
+}
+
+
+.form-errors,
+.field-error {
+    color: #9a3947;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+
+@media (max-width: 700px) {
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+    }
+
+    .form-grid,
+    .item-selection {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section {
+        padding: 28px 22px;
+    }
+
+    .form-actions {
+        padding: 20px 22px;
+    }
+}
+
+</style>
+
+{% endblock %}

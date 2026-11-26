@@ -1,0 +1,53 @@
+{% extends 'closet/base.html' %}
+
+{% block title %}CLOSET. — Delete Outfit{% endblock %}
+
+{% block content %}
+
+<div class="delete-page">
+
+    <div class="delete-card">
+
+        <span class="eyebrow">
+            REMOVE LOOK
+        </span>
+
+        <h1>
+            Delete "{{ outfit.name }}"?
+        </h1>
+
+        <p>
+            This outfit will be removed from your collection.
+            Your wardrobe pieces will remain untouched.
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <a
+                    href="{% url 'outfits' %}"
+                    class="secondary-button"
+                >
+                    Keep outfit
+                </a>
+
+                <button
+                    type="submit"
+                    class="danger-button"
+                >
+                    Delete outfit
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends 'closet/base.html' %}
+
+{% block title %}CLOSET. — Style Me{% endblock %}
+
+{% block content %}
+
+<div class="outfits-page">
+
+    <section class="outfits-header">
+
+        <div>
+
+            <span class="eyebrow">
+                CLOSET. STYLIST
+            </span>
+
+            <h1>
+                Style me.
+            </h1>
+
+            <p>
+                Outfit ideas made from pieces already in your wardrobe.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    {% if suggestions %}
+
+        <div class="outfits-grid">
+
+            {% for suggestion in suggestions %}
+
+                <article class="outfit-card">
+
+                    <div class="outfit-images">
+
+                        {% for item in suggestion.items %}
+
+                            <div class="outfit-image">
+
+                                {% if item.image %}
+
+                                    <img
+                                        src="{{ item.image.url }}"
+                                        alt="{{ item.name }}"
+                                    >
+
+                                {% else %}
+
+                                    <div class="image-placeholder">
+                                        <span>
+                                            {{ item.category|slice:":1" }}
+                                        </span>
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="outfit-info">
+
+                        <div class="outfit-title-row">
+
+                            <h2>
+                                {{ suggestion.name }}
+                            </h2>
+
+                        </div>
+
+
+                        <p>
+                            {{ suggestion.type }}
+                        </p>
+
+
+                        {% if suggestion.occasion %}
+
+                            <span class="item-category">
+                                {{ suggestion.occasion }}
+                            </span>
+
+                        {% endif %}
+
+
+                        <form
+                            method="POST"
+                            action="{% url 'save_generated_outfit' %}"
+                            class="suggestion-save-form"
+                        >
+
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="name"
+                                value="{{ suggestion.name }}"
+                            >
+
+                            {% for item in suggestion.items %}
+
+                                <input
+                                    type="hidden"
+                                    name="items"
+                                    value="{{ item.id }}"
+                                >
+
+                            {% endfor %}
+
+
+                            <button
+                                type="submit"
+                                class="primary-button"
+                            >
+                                Save this outfit
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                ✦
+            </div>
+
+            <h2>
+                We need more pieces.
+            </h2>
+
+            <p>
+                Add some tops, bottoms or dresses
+                to generate outfit ideas.
+            </p>
+
+            <a
+                href="{% url 'add_clothing' %}"
+                class="primary-button"
+            >
+                Add wardrobe pieces
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,194 @@
+{% extends 'closet/base.html' %}
+
+{% block title %}CLOSET. — Outfits{% endblock %}
+
+{% block content %}
+
+<div class="outfits-page">
+
+    <section class="outfits-header">
+
+        <div>
+
+            <span class="eyebrow">
+                YOUR STYLE
+            </span>
+
+            <h1>
+                Outfits.
+            </h1>
+
+            <p>
+                Looks you've created from your wardrobe.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'add_outfit' %}"
+            class="primary-button"
+        >
+            + Create outfit
+        </a>
+
+    </section>
+
+
+    {% if outfits %}
+
+        <div class="outfits-grid">
+
+            {% for outfit in outfits %}
+
+                <article class="outfit-card">
+
+                    <div class="outfit-images">
+
+                        {% for item in outfit.items.all|slice:":3" %}
+
+                            <div class="outfit-image">
+
+                                {% if item.image %}
+
+                                    <img
+                                        src="{{ item.image.url }}"
+                                        alt="{{ item.name }}"
+                                    >
+
+                                {% else %}
+
+                                    <div class="image-placeholder">
+                                        <span>
+                                            {{ item.category|slice:":1" }}
+                                        </span>
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% empty %}
+
+                            <div class="image-placeholder">
+                                <span>✦</span>
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="outfit-info">
+
+                        <div class="outfit-title-row">
+
+                            <h2>
+                                {{ outfit.name }}
+                            </h2>
+
+                            <span class="outfit-count">
+                                {{ outfit.items.count }} pieces
+                            </span>
+
+                        </div>
+
+
+                        {% if outfit.occasion %}
+
+                            <p>
+                                {{ outfit.occasion }}
+                            </p>
+
+                        {% endif %}
+
+
+                        <div class="outfit-items">
+
+                            {% for item in outfit.items.all %}
+
+                                <span>
+                                    {{ item.name }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <div class="outfit-actions">
+
+                            <form
+                                method="POST"
+                                action="{% url 'wear_outfit' outfit.id %}"
+                            >
+
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="outfit-wear"
+                                >
+                                    Mark as worn
+                                </button>
+
+                            </form>
+
+
+                            <div class="outfit-management">
+
+                                <a
+                                    href="{% url 'edit_outfit' outfit.id %}"
+                                >
+                                    Edit
+                                </a>
+
+                                <a
+                                    href="{% url 'delete_outfit' outfit.id %}"
+                                >
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state empty-outfits">
+
+            <div class="empty-icon">
+                ✦
+            </div>
+
+            <h2>
+                No outfits yet.
+            </h2>
+
+            <p>
+                Pick some pieces from your wardrobe
+                and create your first look.
+            </p>
+
+            <a
+                href="{% url 'add_outfit' %}"
+                class="primary-button"
+            >
+                Create an outfit
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

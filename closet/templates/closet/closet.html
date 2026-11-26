@@ -1,0 +1,209 @@
+{% extends 'closet/base.html' %}
+
+{% block title %}CLOSET. — Wardrobe{% endblock %}
+
+{% block content %}
+
+<div class="wardrobe-page">
+
+    <section class="wardrobe-hero">
+
+        <div>
+
+            <span class="eyebrow">
+                YOUR COLLECTION
+            </span>
+
+            <h1>
+                Wardrobe.
+            </h1>
+
+            <p>
+                Everything you own, beautifully organised.
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'add_clothing' %}"
+            class="primary-button"
+        >
+            + Add piece
+        </a>
+
+    </section>
+
+
+    <div class="wardrobe-toolbar">
+
+        <span class="wardrobe-count">
+            {{ clothes|length }} pieces
+        </span>
+
+
+        <div class="wardrobe-filters">
+
+            <a
+                href="{% url 'closet' %}"
+                class="filter-link {% if not selected_category %}active{% endif %}"
+            >
+                All
+            </a>
+
+            {% for value, label in categories %}
+
+                <a
+                    href="?category={{ value }}"
+                    class="filter-link {% if selected_category == value %}active{% endif %}"
+                >
+                    {{ label }}
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    {% if clothes %}
+
+        <div class="clothing-grid">
+
+            {% for item in clothes %}
+
+                <article class="clothing-card">
+
+                    <div class="clothing-image">
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="image-placeholder">
+
+                                <span>
+                                    {{ item.category|slice:":1" }}
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <form
+                            method="POST"
+                            action="{% url 'toggle_favorite' item.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="favorite-button {% if item.is_favorite %}active{% endif %}"
+                            >
+                                {% if item.is_favorite %}
+                                    ♥
+                                {% else %}
+                                    ♡
+                                {% endif %}
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <div class="clothing-info">
+
+                        <div class="clothing-main">
+
+                            <span class="item-category">
+                                {{ item.category }}
+                            </span>
+
+                            <h2>
+                                {{ item.name }}
+                            </h2>
+
+                            {% if item.brand %}
+                                <p class="item-brand">
+                                    {{ item.brand }}
+                                </p>
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="clothing-meta">
+
+                            <span>
+                                {{ item.color }}
+                            </span>
+
+                            <span>
+                                Worn {{ item.times_worn }} times
+                            </span>
+
+                        </div>
+
+
+                        <div class="card-actions">
+
+                            <a
+                                href="{% url 'edit_clothing' item.id %}"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                href="{% url 'delete_clothing' item.id %}"
+                            >
+                                Remove
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state empty-wardrobe">
+
+            <div class="empty-icon">
+                ✦
+            </div>
+
+            <h2>
+                Your wardrobe is empty.
+            </h2>
+
+            <p>
+                Add your first clothing piece to begin.
+            </p>
+
+            <a
+                href="{% url 'add_clothing' %}"
+                class="primary-button"
+            >
+                Add your first piece
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

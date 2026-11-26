@@ -1,0 +1,530 @@
+{% extends 'closet/base.html' %}
+
+{% block title %}CLOSET. — Home{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <section class="dashboard-hero">
+
+        <div class="hero-copy">
+
+            <span class="eyebrow">
+                YOUR PERSONAL WARDROBE
+            </span>
+
+            <h1>
+                Dress well.<br>
+                <em>Every day.</em>
+            </h1>
+
+            <p>
+                Your wardrobe, your style, your rules.
+                Discover pieces, create outfits and make
+                getting dressed effortless.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{% url 'add_clothing' %}"
+                   class="primary-button">
+                    + Add a piece
+                </a>
+
+                <a href="{% url 'outfit_suggestions' %}"
+                   class="secondary-button">
+                    Style me →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="mannequin-card">
+
+                <div class="mannequin-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            TODAY'S LOOK
+                        </span>
+
+                        {% if mannequin_outfit %}
+
+                            <h2>
+                                {{ mannequin_outfit.name }}
+                            </h2>
+
+                        {% else %}
+
+                            <h2>
+                                Your mannequin
+                            </h2>
+
+                        {% endif %}
+
+                    </div>
+
+                    <span class="mannequin-number">
+                        01
+                    </span>
+
+                </div>
+
+
+                <div class="mannequin-stage">
+
+                    <div class="stage-circle"></div>
+
+                    <div class="stage-line"></div>
+
+
+                    <!-- CSS MANNEQUIN -->
+
+                    <div class="mannequin">
+
+                        <div class="mannequin-head"></div>
+
+                        <div class="mannequin-neck"></div>
+
+                        <div class="mannequin-body">
+
+                            <div class="mannequin-shoulders"></div>
+
+                            <div class="mannequin-arm mannequin-arm-left"></div>
+
+                            <div class="mannequin-arm mannequin-arm-right"></div>
+
+
+                            {% if mannequin_outfit %}
+
+                                {% for item in mannequin_outfit.items.all %}
+
+                                    {% if item.category == "Dresses" %}
+
+                                        <div
+                                            class="mannequin-dress"
+                                            style="--dress-color: {{ item.color }};">
+                                        </div>
+
+                                    {% elif item.category == "Tops" %}
+
+                                        <div
+                                            class="mannequin-top"
+                                            style="--top-color: {{ item.color }};">
+                                        </div>
+
+                                    {% elif item.category == "Bottoms" %}
+
+                                        <div
+                                            class="mannequin-bottom"
+                                            style="--bottom-color: {{ item.color }};">
+                                        </div>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <div class="mannequin-default-top"></div>
+
+                                <div class="mannequin-default-bottom"></div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="mannequin-leg left-leg"></div>
+
+                        <div class="mannequin-leg right-leg"></div>
+
+                        <div class="mannequin-foot left-foot"></div>
+
+                        <div class="mannequin-foot right-foot"></div>
+
+                    </div>
+
+
+                    {% if mannequin_outfit %}
+
+                        <div class="mannequin-items">
+
+                            {% for item in mannequin_outfit.items.all %}
+
+                                <div class="mannequin-item">
+
+                                    <span class="item-dot"></span>
+
+                                    <div>
+
+                                        <strong>
+                                            {{ item.name }}
+                                        </strong>
+
+                                        <small>
+                                            {{ item.category }}
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="mannequin-empty">
+
+                            <span>
+                                ✦
+                            </span>
+
+                            <p>
+                                Create your first outfit<br>
+                                to dress your mannequin.
+                            </p>
+
+                            <a href="{% url 'add_outfit' %}">
+                                Create outfit →
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="stats-strip">
+
+        <div class="stat-card">
+
+            <span class="stat-number">
+                {{ total_items }}
+            </span>
+
+            <span class="stat-label">
+                Pieces in wardrobe
+            </span>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span class="stat-number">
+                {{ total_outfits }}
+            </span>
+
+            <span class="stat-label">
+                Outfits created
+            </span>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span class="stat-number">
+                {{ favorite_count }}
+            </span>
+
+            <span class="stat-label">
+                Favourite pieces
+            </span>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span class="stat-number">
+                {{ total_categories }}
+            </span>
+
+            <span class="stat-label">
+                Categories
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    YOUR WARDROBE
+                </span>
+
+                <h2>
+                    Recently added
+                </h2>
+
+            </div>
+
+            <a href="{% url 'closet' %}"
+               class="section-link">
+                View wardrobe →
+            </a>
+
+        </div>
+
+
+        {% if recent_clothes %}
+
+            <div class="recent-grid">
+
+                {% for item in recent_clothes %}
+
+                    <article class="recent-card">
+
+                        <div class="recent-image">
+
+                            {% if item.image %}
+
+                                <img
+                                    src="{{ item.image.url }}"
+                                    alt="{{ item.name }}">
+
+                            {% else %}
+
+                                <div class="image-placeholder">
+
+                                    <span>
+                                        {{ item.category|slice:":1" }}
+                                    </span>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if item.is_favorite %}
+
+                                <span class="favorite-badge">
+                                    ♥
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="recent-info">
+
+                            <span class="item-category">
+                                {{ item.category }}
+                            </span>
+
+                            <h3>
+                                {{ item.name }}
+                            </h3>
+
+                            {% if item.brand %}
+
+                                <p>
+                                    {{ item.brand }}
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    ✦
+                </div>
+
+                <h3>
+                    Your wardrobe is waiting.
+                </h3>
+
+                <p>
+                    Add your first piece and start building
+                    your digital closet.
+                </p>
+
+                <a href="{% url 'add_clothing' %}"
+                   class="primary-button">
+                    Add your first piece
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <section class="insights-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    STYLE NOTES
+                </span>
+
+                <h2>
+                    Your wardrobe at a glance
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="insights-grid">
+
+            <div class="insight-card">
+
+                <span class="insight-number">
+                    {{ worn_items }}
+                </span>
+
+                <div>
+
+                    <strong>
+                        Pieces worn
+                    </strong>
+
+                    <p>
+                        Pieces you've already styled
+                        at least once.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="insight-card">
+
+                <span class="insight-number">
+                    {{ unworn_items }}
+                </span>
+
+                <div>
+
+                    <strong>
+                        Waiting to be styled
+                    </strong>
+
+                    <p>
+                        Give these pieces another chance.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="insight-card">
+
+                <span class="insight-number">
+                    {{ most_worn_count }}
+                </span>
+
+                <div>
+
+                    <strong>
+                        Most worn
+                    </strong>
+
+                    {% if most_worn_item %}
+
+                        <p>
+                            {{ most_worn_item.name }}
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            Start wearing your pieces
+                            to see your favourite.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="style-banner">
+
+        <div class="banner-copy">
+
+            <span class="eyebrow">
+                NEED SOME INSPIRATION?
+            </span>
+
+            <h2>
+                Let CLOSET. choose<br>
+                your next look.
+            </h2>
+
+            <p>
+                Mix and match the pieces already
+                living in your wardrobe.
+            </p>
+
+        </div>
+
+        <a href="{% url 'outfit_suggestions' %}"
+           class="banner-button">
+            Style my wardrobe →
+        </a>
+
+    </section>
+
+
+    <footer class="dashboard-footer">
+
+        <span>
+            CLOSET.
+        </span>
+
+        <p>
+            Your wardrobe, beautifully organised.
+        </p>
+
+    </footer>
+
+</div>
+
+{% endblock %}

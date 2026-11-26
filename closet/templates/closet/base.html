@@ -1,0 +1,129 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            CLOSET.
+        {% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'closet/style.css' %}"
+    >
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+<header class="site-header">
+
+    <nav class="navbar">
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="logo"
+        >
+            CLOSET.
+        </a>
+
+
+        {% if user.is_authenticated %}
+
+            <div class="nav-links">
+
+                <a href="{% url 'dashboard' %}">
+                    Home
+                </a>
+
+                <a href="{% url 'closet' %}">
+                    Wardrobe
+                </a>
+
+                <a href="{% url 'outfits' %}">
+                    Outfits
+                </a>
+
+                <a href="{% url 'outfit_suggestions' %}">
+                    Style Me
+                </a>
+
+            </div>
+
+
+            <div class="nav-right">
+
+                <a
+                    href="{% url 'add_clothing' %}"
+                    class="nav-add"
+                >
+                    + Add Piece
+                </a>
+
+                <span class="nav-user">
+                    Hi, {{ user.username }}
+                </span>
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="nav-logout"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+
+        {% else %}
+
+            <div class="auth-links">
+
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+                <a
+                    href="{% url 'register' %}"
+                    class="auth-register"
+                >
+                    Create Account
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+
+<main>
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+{% block extra_js %}
+{% endblock %}
+
+</body>
+
+</html>

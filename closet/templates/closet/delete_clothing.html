@@ -1,0 +1,53 @@
+{% extends 'closet/base.html' %}
+
+{% block title %}CLOSET. — Remove Piece{% endblock %}
+
+{% block content %}
+
+<div class="delete-page">
+
+    <div class="delete-card">
+
+        <span class="eyebrow">
+            REMOVE PIECE
+        </span>
+
+        <h1>
+            Remove "{{ clothing.name }}"?
+        </h1>
+
+        <p>
+            This piece will be permanently removed
+            from your wardrobe.
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <a
+                    href="{% url 'closet' %}"
+                    class="secondary-button"
+                >
+                    Keep piece
+                </a>
+
+                <button
+                    type="submit"
+                    class="danger-button"
+                >
+                    Remove piece
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
